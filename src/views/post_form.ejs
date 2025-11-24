@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= post ? '글 수정' : '글쓰기' %></title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/nav.css">
+</head>
+<body>
+    <%- include('partials/nav', { title: title, user: user }) %>
+    <div class="container">
+        <h1><%= post ? '글 수정' : '글쓰기' %></h1>
+        <% if (post) { %>
+            <form action="/posts/edit/<%= post.post_id %>" method="POST">
+        <% } else { %>
+            <form action="/posts/new" method="POST">
+        <% } %>
+            <input type="hidden" name="board" value="<%= board %>">
+            <div>
+                <label>제목</label>
+                <input type="text" name="title" required value="<%= post ? post.title : '' %>">
+            </div>
+            <div>
+                <label>내용</label>
+                <textarea name="content" rows="10" required><%= post ? post.content : '' %></textarea>
+            </div>
+            <div>
+                <button type="submit">저장</button>
+                <a href="/posts?board=<%= board %>">취소</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

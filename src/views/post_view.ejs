@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= post.title %></title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/nav.css">
+</head>
+<body>
+    <%- include('partials/nav', { title: title, user: user }) %>
+    <div class="container">
+        <h1><%= post.title %></h1>
+        <div class="meta">작성자: <%= post.user_name || '익명' %> | 조회수: <%= post.views %> | <%= post.created_at %></div>
+        <div class="content"><%= post.content %></div>
+
+        <div class="post-actions">
+            <% if (user && (user.user_id === post.user_id || user.email === 'admin@example.com')) { %>
+                <a href="/posts/edit/<%= post.post_id %>">수정</a>
+                <a href="/posts/delete/<%= post.post_id %>" onclick="return confirm('삭제하시겠습니까?')">삭제</a>
+            <% } %>
+            <a href="/posts?board=<%= post.board_type %>">목록으로</a>
+        </div>
+    </div>
+</body>
+</html>

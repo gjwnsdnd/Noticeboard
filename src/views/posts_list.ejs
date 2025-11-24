@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/nav.css">
+</head>
+<body>
+    <%- include('partials/nav', { title: title, user: user }) %>
+    <div class="container">
+        <div class="board-header">
+            <h1><%= title %></h1>
+            <div class="board-actions">
+                <% if (user) { %>
+                    <a href="/posts/new?board=<%= board %>">글쓰기</a>
+                <% } else { %>
+                    <a href="/">로그인 필요</a>
+                <% } %>
+            </div>
+        </div>
+
+        <form method="GET" action="/posts" class="search-form">
+            <input type="hidden" name="board" value="<%= board %>">
+            <input type="text" name="q" placeholder="제목 검색" value="<%= q %>">
+            <button type="submit">검색</button>
+        </form>
+
+        <ul class="post-list">
+            <% if (posts.length > 0) { %>
+                <% posts.forEach(function(post) { %>
+                    <li>
+                        <a href="/posts/view/<%= post.post_id %>"><%= post.title %></a>
+                        <div class="meta">작성자: <%= post.user_name || '익명' %> | 조회수: <%= post.views %> | <%= post.created_at %></div>
+                    </li>
+                <% }); %>
+            <% } else { %>
+                <p>검색 결과가 없습니다.</p>
+            <% } %>
+        </ul>
+
+        <div class="pagination">
+            <% if (totalPages > 1) { %>
+                <% if (currentPage > 1) { %>
+                    <a href="/posts?board=<%= board %>&page=<%= currentPage - 1 %>&q=<%= q %>">이전</a>
+                <% } %>
+                <% for (let i = 1; i <= totalPages; i++) { %>
+                    <a href="/posts?board=<%= board %>&page=<%= i %>&q=<%= q %>" class="<%= i === currentPage ? 'active' : '' %>"><%= i %></a>
+                <% } %>
+                <% if (currentPage < totalPages) { %>
+                    <a href="/posts?board=<%= board %>&page=<%= currentPage + 1 %>&q=<%= q %>">다음</a>
+                <% } %>
+            <% } %>
+        </div>
+    </div>
+</body>
+</html>
